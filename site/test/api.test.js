@@ -587,7 +587,7 @@ test("improve: the default model and token cap are used when the vars are absent
     const { deps, calls } = makeDeps({ env });
     await send(post(valid()), deps);
     assert.equal(calls.ai[0].model, "@cf/qwen/qwen3.8-27b");
-    assert.equal(calls.ai[0].input.max_tokens, 700);
+    assert.equal(calls.ai[0].input.max_tokens, 1500);
   }
 });
 
@@ -1025,7 +1025,7 @@ test("config: spec defaults when vars are absent, and safe fallbacks when they a
   assert.equal(d.visitorLimit, 4);
   assert.equal(d.maxPromptChars, 4000);
   assert.equal(d.maxAnswersChars, 2000);
-  assert.equal(d.maxOutputTokens, 700);
+  assert.equal(d.maxOutputTokens, 1500);
   assert.deepEqual(d.extraParams, {});
   assert.equal(d.sitekey, "");
   assert.equal(d.configured, false);
@@ -1046,7 +1046,7 @@ test("config: spec defaults when vars are absent, and safe fallbacks when they a
   assert.equal(bad.visitorLimit, 4);
   assert.equal(bad.maxPromptChars, 4000);
   assert.equal(bad.maxAnswersChars, 2000);
-  assert.equal(bad.maxOutputTokens, 700);
+  assert.equal(bad.maxOutputTokens, 1500);
   assert.equal(bad.sitekey, "");
   assert.equal(bad.configured, false);
 
@@ -1062,9 +1062,10 @@ test("config: the defaults in wrangler.jsonc match the defaults in config.js", (
   const text = readFileSync(fileURLToPath(new URL("../../wrangler.jsonc", import.meta.url)), "utf8");
   const vars = {};
   for (const name of ["MODEL", "DAILY_LIMIT", "VISITOR_LIMIT", "MAX_PROMPT_CHARS", "MAX_ANSWERS_CHARS", "MAX_OUTPUT_TOKENS", "EXTRA_PARAMS_JSON", "TURNSTILE_SITEKEY"]) {
-    const m = new RegExp('"' + name + '":\\s*"([^"]*)"').exec(text);
+    // The value is a JSON string literal (it may contain escaped quotes), so parse it as one.
+    const m = new RegExp('"' + name + '":\\s*("(?:[^"\\\\]|\\\\.)*")').exec(text);
     assert.notEqual(m, null, name + " missing from wrangler.jsonc");
-    vars[name] = m[1];
+    vars[name] = JSON.parse(m[1]);
   }
   assert.equal(vars.MODEL, DEFAULTS.MODEL);
   assert.equal(vars.DAILY_LIMIT, String(DEFAULTS.DAILY_LIMIT));
@@ -1074,7 +1075,11 @@ test("config: the defaults in wrangler.jsonc match the defaults in config.js", (
   assert.equal(vars.MAX_OUTPUT_TOKENS, String(DEFAULTS.MAX_OUTPUT_TOKENS));
   // Two vars are set per deployment and so may differ from the built-in defaults:
   // the public Turnstile site key, and extra model parameters. Both must still be well formed.
-  assert.doesNotThrow(() => JSON.parse(vars.EXTRA_PARAMS_JSON));
+  const extra = JSON.parse(vars.EXTRA_PARAMS_JSON);
+  assert.equal(typeof extra, "object");
+  for (const banned of ["messages", "prompt", "stream", "tools", "functions", "raw"]) {
+    assert.equal(banned in extra, false, "EXTRA_PARAMS_JSON must not set " + banned);
+  }
   assert.match(vars.TURNSTILE_SITEKEY, /^(0x[0-9A-Za-z_-]{10,40})?$/, "site key must be empty or a public Turnstile site key");
   assert.equal(/TURNSTILE_SECRET"\s*:/.test(text), false, "the secret must not be set in wrangler.jsonc");
   // The config built from the other vars equals the built-in defaults.
