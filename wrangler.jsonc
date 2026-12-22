@@ -37,7 +37,9 @@
   "vars": {
     "MODEL": "@cf/qwen/qwen3.8-27b",
     "DAILY_LIMIT": "30",
-    "VISITOR_LIMIT": "4",
+    // Paused on 22 Dec 2026 at the owner's request: set equal to DAILY_LIMIT, so the
+    // per-visitor rule never triggers. The mechanism is untouched; set back to "4" to resume.
+    "VISITOR_LIMIT": "30",
     "MAX_PROMPT_CHARS": "4000",
     "MAX_ANSWERS_CHARS": "2000",
     "MAX_OUTPUT_TOKENS": "1500",
