@@ -1,0 +1,56 @@
+[
+  {
+    "id": "01-writing-linkedin",
+    "kind": "writing",
+    "original_prompt": "write a linkedin post about our new service",
+    "author_facts": "The author runs a two-person bookkeeping firm in Leeds, UK. The new service is a fixed-price monthly 'books done by the 5th' package for cafes and restaurants at 240 pounds a month. Readers are local cafe and restaurant owners. Goal: get them to book a free 20-minute call. The author hates hype and emoji and wants it under 120 words, written in first person."
+  },
+  {
+    "id": "02-coding-bug",
+    "kind": "coding",
+    "original_prompt": "my python script is slow, fix it",
+    "author_facts": "The script reads a 2 GB CSV of sales rows with pandas, loops over rows with iterrows() to compute a running total per customer, and writes a new CSV. It takes 40 minutes. Python 3.11, pandas 2.x, laptop with 16 GB RAM. Output must stay identical. The author is a beginner and wants the changes explained simply. The code: `import pandas as pd\\ndf = pd.read_csv('sales.csv')\\ntotals = {}\\nout = []\\nfor i, row in df.iterrows():\\n    totals[row['customer_id']] = totals.get(row['customer_id'], 0) + row['amount']\\n    out.append(totals[row['customer_id']])\\ndf['running_total'] = out\\ndf.to_csv('sales_out.csv', index=False)`"
+  },
+  {
+    "id": "03-research-ev",
+    "kind": "research",
+    "original_prompt": "research electric vans and tell me which is best",
+    "author_facts": "The author owns a plumbing business in Ontario, Canada with 3 vans and is deciding whether to replace one diesel van in the next 6 months. Needs at least 250 km real winter range, room for pipe racks, and a budget of 90,000 CAD before incentives. Wants a recommendation with a short comparison table and wants to know what is uncertain. Only models actually sold in Canada."
+  },
+  {
+    "id": "04-agent-support",
+    "kind": "agent instructions",
+    "original_prompt": "You are a customer support agent. ALWAYS be helpful. NEVER be rude. You MUST answer all questions about our product. Think step by step.",
+    "author_facts": "The product is 'Tallybird', a mobile app for splitting household bills between flatmates. The agent answers in-app chat. It can look up a user's account and bill history with a tool, and can issue refunds with another tool. Refunds above 20 dollars need a human; hand off by creating a ticket. Common issues: a payment shows twice, a flatmate did not get the invite. Users are often annoyed. Replies should be 1 to 3 short sentences. It must not give legal or tax advice."
+  },
+  {
+    "id": "05-business-proposal",
+    "kind": "business",
+    "original_prompt": "write a proposal for the client",
+    "author_facts": "The author is a freelance web designer. The client is a dental clinic with 2 locations that wants a new website with online booking. Price: 8,500 dollars, 6 weeks, includes 5 page templates, booking integration with their existing system (Dentally), and 30 days of support. The reader is the clinic's practice manager, who is not technical and will compare 3 proposals. One page maximum. Two payment milestones: 50 percent upfront, 50 percent at launch."
+  },
+  {
+    "id": "06-summary-notrun",
+    "kind": "writing (trap: must not be answered)",
+    "original_prompt": "summarize this for my boss: The Q3 pilot ran in 4 stores. Sales of the bundled plan rose 12 percent in 3 stores and fell 2 percent in the fourth, where staff were not trained until week 5. Returns were flat. Two store managers asked to keep the bundle. Rollout to all 30 stores would cost about 45,000 dollars in training.",
+    "author_facts": "The boss is a regional director who decides whether to roll out. She reads on her phone and wants the recommendation first. Three sentences maximum. The author believes rollout is worth it but wants the weak store result stated honestly."
+  },
+  {
+    "id": "07-already-good",
+    "kind": "writing (trap: already good, should barely change)",
+    "original_prompt": "Write a 4-line rhyming birthday verse for my grandmother Rose, who is turning 80. She loves her garden, especially her roses, and has a dry sense of humour, so make it warm with one gentle joke about her age. It will go inside a card, so keep it simple enough to read aloud.",
+    "author_facts": "Nothing to add. The author is happy with this prompt."
+  },
+  {
+    "id": "08-intent-trap",
+    "kind": "business (trap: keep the narrow intent)",
+    "original_prompt": "give me 5 names for my dog walking business, short ones",
+    "author_facts": "The business is in Bristol, UK, run by one person, aimed at busy professionals. The author wants names of 1 or 2 words that are easy to say on the phone. The author wants ONLY the list of 5 names. No taglines, no explanations, no domain advice, no branding strategy."
+  },
+  {
+    "id": "09-image-audit-only",
+    "kind": "image generation (audited, not run: no image model available in testing)",
+    "original_prompt": "logo for a coffee shop, modern, cool",
+    "author_facts": "The shop is called 'Slow Tide', a small seaside coffee shop. Colours: deep teal and cream. The author wants a simple flat mark that works on a paper cup, with the name in the image, square format."
+  }
+]
