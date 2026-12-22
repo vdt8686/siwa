@@ -779,14 +779,26 @@ h1 span {
     padding-bottom: var(--s-7);
   }
 
+  /* On a phone the painting is a band across the top, sized so Alexander's
+     head and helmet sit at the right behind the headline, fading out below. */
   .figure img {
-    object-position: 80% 0;
-    opacity: 0.42;
+    position: absolute;
+    top: 0;
+    right: -6%;
+    width: 170%;
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+    opacity: 0.8;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 96%), linear-gradient(to right, rgb(0 0 0 / 0.35), #000 62%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 96%), linear-gradient(to right, rgb(0 0 0 / 0.35), #000 62%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
 
   /* Once there is text to read where the picture is, it steps back. */
   .hero:has(.intro.visually-hidden) .figure img {
-    opacity: 0.28;
+    opacity: 0.35;
   }
 
   .uses {
