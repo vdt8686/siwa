@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Paste a prompt and get a clearer, more specific one back. Free, with a small number of uses each day.">
+<title>Siwa: paste a prompt, get a clearer one back</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<div class="hero">
+  <picture class="figure" aria-hidden="true">
+    <source srcset="/alexander-shadow.webp" type="image/webp">
+    <img src="/alexander-shadow.jpg" alt="" width="2226" height="1557" decoding="async">
+  </picture>
+
+  <header class="bar wrap">
+    <p class="wordmark">Siwa</p>
+
+    <aside class="uses" aria-labelledby="uses-title">
+      <p class="visually-hidden" id="uses-title">Uses left today</p>
+      <p class="count-number" id="count-number">&hellip;</p>
+      <p class="count-line"><span id="count-of"></span> <span id="count-label">Checking today&rsquo;s count</span></p>
+      <div class="meter is-unknown" id="pool" aria-hidden="true"></div>
+      <p class="count-reset" id="count-reset"></p>
+    </aside>
+  </header>
+
+  <main class="wrap">
+    <div class="intro" id="intro">
+      <h1><span>Paste a prompt.</span> <span>Get a clearer one back.</span></h1>
+      <p class="lede">Siwa rewrites what you ask an AI so it knows your goal, who it is for and what a good answer looks like.</p>
+    </div>
+
+    <div class="stage">
+      <noscript>
+        <p class="stage-text">This page needs JavaScript to send your prompt and show the result.</p>
+      </noscript>
+
+      <form class="composer" id="form" novalidate hidden>
+        <div id="compose-fields">
+          <label class="field-label" for="prompt">Your prompt</label>
+          <textarea class="field" id="prompt" name="prompt" rows="6" maxlength="4000" spellcheck="true" aria-describedby="prompt-count" placeholder="For example: write an email to my landlord about the heating"></textarea>
+          <p class="field-count" id="prompt-count">0 of 4,000 characters</p>
+        </div>
+
+        <div id="question-fields" hidden>
+          <h2 class="stage-title" id="questions-title" tabindex="-1">A few questions first</h2>
+          <p class="stage-text">Your answers make the result fit what you want. Answer what you can, in any form. Sending or skipping uses one more of today&rsquo;s uses.</p>
+          <ol class="question-list" id="question-list"></ol>
+          <label class="field-label" for="answers">Your answers</label>
+          <textarea class="field" id="answers" name="answers" rows="5" maxlength="2000" spellcheck="true" aria-describedby="answers-count"></textarea>
+          <p class="field-count" id="answers-count">0 of 2,000 characters</p>
+        </div>
+
+        <div class="human-check" id="turnstile-slot"></div>
+        <p class="form-hint" id="form-hint" role="status"></p>
+        <p class="form-error" id="form-error" role="alert"></p>
+
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="go">Improve my prompt</button>
+          <button class="btn btn-quiet" type="button" id="skip" hidden>Skip questions</button>
+          <button class="btn btn-quiet" type="button" id="start-over" hidden>Start over</button>
+        </div>
+      </form>
+
+      <section class="waiting" id="stage-waiting" aria-labelledby="waiting-title" hidden>
+        <h2 class="stage-title" id="waiting-title" tabindex="-1">Improving your prompt</h2>
+        <p class="elapsed" id="elapsed">0 seconds so far</p>
+        <div class="wait-meter" aria-hidden="true">
+          <div class="wait-line"><div class="wait-fill"></div></div>
+          <div class="wait-scale"><span>30</span><span>60</span><span>90 seconds</span></div>
+        </div>
+        <p class="stage-text">The model is working on it now. Most prompts take 30 to 60 seconds, and the page stops waiting at 90. Keep this page open.</p>
+        <p class="stage-text" id="waiting-more"></p>
+      </section>
+
+      <section class="result" id="stage-result" aria-labelledby="result-title" hidden>
+        <div class="result-head">
+          <h2 class="stage-title" id="result-title" tabindex="-1">Your improved prompt</h2>
+          <button class="btn btn-primary btn-copy" type="button" id="copy">Copy prompt</button>
+        </div>
+        <pre class="result-prompt" id="result-prompt"></pre>
+        <h3 class="notes-title" id="notes-title">What changed and why</h3>
+        <div class="notes" id="result-notes"></div>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" id="another">Improve another prompt</button>
+          <button class="btn btn-quiet" type="button" id="edit">Edit my original and try again</button>
+        </div>
+      </section>
+
+      <section class="statement" id="stage-closed" aria-labelledby="closed-title" hidden>
+        <h2 class="stage-title" id="closed-title" tabindex="-1">Closed for today</h2>
+        <p class="stage-text" id="closed-text">Today&rsquo;s uses are gone.</p>
+        <p class="stage-text">Siwa runs on a free allowance, so it has a small number of uses each day. Everyone shares them.</p>
+      </section>
+
+      <section class="statement" id="stage-notice" aria-labelledby="notice-title" hidden>
+        <h2 class="stage-title" id="notice-title" tabindex="-1">Checking today&rsquo;s count</h2>
+        <p class="stage-text" id="notice-text">One moment.</p>
+        <div class="actions">
+          <button class="btn btn-quiet" type="button" id="retry" hidden>Check again</button>
+        </div>
+      </section>
+
+      <p class="visually-hidden" id="announce" role="status"></p>
+    </div>
+  </main>
+</div>
+
+<section class="ode wrap" aria-labelledby="ode-title">
+  <h2 class="ode-title" id="ode-title">Ode to the Siwa</h2>
+  <div class="ode-text">
+    <p>
+      <span>He had taken Tyre, and Egypt had opened its gates,</span>
+      <span>and still he turned from the river into the sand,</span>
+      <span>days to the west, where the guides lost the road,</span>
+      <span>to stand in a small stone room and ask.</span>
+    </p>
+    <p>
+      <span>No army walks that far for an answer.</span>
+      <span>A king walks that far for a question</span>
+      <span>worth the walking.</span>
+    </p>
+    <p>
+      <span>What he asked, he told no one.</span>
+      <span>What he heard, he carried to the edge of the world.</span>
+    </p>
+    <p>
+      <span>The spring is still there, among the palms.</span>
+      <span>The room is still there, open to the sky.</span>
+    </p>
+    <p>
+      <span>Bring it what you mean to ask.</span>
+      <span>Leave with it said plainly.</span>
+    </p>
+  </div>
+  <p class="ode-context">In 331 BC Alexander the Great crossed the desert to consult the oracle of Ammon at the Siwa oasis. What he asked was never recorded.</p>
+</section>
+
+<footer class="foot wrap">
+  <p class="foot-text">What you paste is sent to Cloudflare to run the AI model. This site stores nothing you type. The result is written by a machine and can be wrong, so read it before you use it.</p>
+  <p class="foot-text">Siwa is free and open. <a href="https://github.com/vdt8686/siwa" rel="noopener noreferrer">See how it works on GitHub</a>.</p>
+  <p class="foot-text">Background: Giuseppe Cades, &ldquo;Alexander the Great Refuses to Take Water&rdquo;, 1792. Public domain.</p>
+  <p class="footnote">Vandad&rsquo;s the GOAT</p>
+</footer>
+
+</body>
+</html>
