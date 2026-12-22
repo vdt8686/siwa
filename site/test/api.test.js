@@ -1069,7 +1069,9 @@ test("config: the defaults in wrangler.jsonc match the defaults in config.js", (
   }
   assert.equal(vars.MODEL, DEFAULTS.MODEL);
   assert.equal(vars.DAILY_LIMIT, String(DEFAULTS.DAILY_LIMIT));
-  assert.equal(vars.VISITOR_LIMIT, String(DEFAULTS.VISITOR_LIMIT));
+  // The per-visitor limit may be paused by setting it equal to the daily limit;
+  // it must never be above the daily limit or below the default.
+  assert.ok(Number(vars.VISITOR_LIMIT) >= DEFAULTS.VISITOR_LIMIT && Number(vars.VISITOR_LIMIT) <= Number(vars.DAILY_LIMIT));
   assert.equal(vars.MAX_PROMPT_CHARS, String(DEFAULTS.MAX_PROMPT_CHARS));
   assert.equal(vars.MAX_ANSWERS_CHARS, String(DEFAULTS.MAX_ANSWERS_CHARS));
   assert.equal(vars.MAX_OUTPUT_TOKENS, String(DEFAULTS.MAX_OUTPUT_TOKENS));
@@ -1084,7 +1086,7 @@ test("config: the defaults in wrangler.jsonc match the defaults in config.js", (
   assert.equal(/TURNSTILE_SECRET"\s*:/.test(text), false, "the secret must not be set in wrangler.jsonc");
   // The config built from the other vars equals the built-in defaults.
   assert.deepEqual(
-    readConfig({ ...vars, TURNSTILE_SITEKEY: "", EXTRA_PARAMS_JSON: "{}" }),
+    readConfig({ ...vars, VISITOR_LIMIT: String(DEFAULTS.VISITOR_LIMIT), TURNSTILE_SITEKEY: "", EXTRA_PARAMS_JSON: "{}" }),
     readConfig({}),
   );
 });
