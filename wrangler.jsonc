@@ -1,0 +1,48 @@
+// Siwa website: one static page plus one Worker. See site/SPEC.md.
+// This file sits at the repo root so the Worker can import ../../siwa/SKILL.md.
+// No secrets belong here. The one secret, TURNSTILE_SECRET, is set in the
+// Cloudflare dashboard (or with `wrangler secret put TURNSTILE_SECRET`).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "siwa",
+  "main": "site/src/worker.js",
+  "compatibility_date": "2026-12-01",
+
+  // SKILL.md is imported as a plain string and used as the system prompt.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ],
+
+  // Workers AI. There is no API key: the model is reached through this binding.
+  "ai": { "binding": "AI" },
+
+  // The daily budget counter: one Durable Object instance named "global".
+  "durable_objects": {
+    "bindings": [
+      { "name": "BUDGET", "class_name": "Budget" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Budget"] }
+  ],
+
+  // Static page. The Worker runs first so every response gets the security headers.
+  "assets": {
+    "directory": "site/public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+
+  // All values are strings. Invalid values fall back to these defaults (site/src/config.js).
+  "vars": {
+    "MODEL": "@cf/qwen/qwen3.8-27b",
+    "DAILY_LIMIT": "30",
+    "VISITOR_LIMIT": "4",
+    "MAX_PROMPT_CHARS": "4000",
+    "MAX_ANSWERS_CHARS": "2000",
+    "MAX_OUTPUT_TOKENS": "700",
+    // Extra model parameters as a JSON object, e.g. to turn the model's thinking off.
+    "EXTRA_PARAMS_JSON": "{}",
+    "TURNSTILE_SITEKEY": ""
+  }
+}

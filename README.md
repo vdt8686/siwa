@@ -44,6 +44,10 @@ We tested it by running prompts, not by reading them. Eight weak prompts were ru
 
 This is a small test with real limits. Read them in [tests/RESULTS.md](tests/RESULTS.md) before relying on the numbers.
 
+## Website
+
+There is also a small website where anyone can paste a prompt and get the improved version back without installing anything. It runs this same skill on an open-weight model (`@cf/qwen/qwen3.8-27b`) on Cloudflare's free plans, allows 30 uses a day, and closes until the next day when they are gone. It is one dark page with a public-domain painting of Alexander the Great (Giuseppe Cades, 1792) in the background. How it works, what it costs, its limits and the one setup step are in [site/README.md](site/README.md).
+
 ## What is in this repository
 
 | Path | What it is |
@@ -52,6 +56,7 @@ This is a small test with real limits. Read them in [tests/RESULTS.md](tests/RES
 | `EXAMPLES.md` | Before-and-after prompts from the test runs |
 | `RESEARCH.md` | The sources behind each rule, and how far each can be trusted |
 | `tests/` | The test prompts, every output, the judge's verdicts and the audits, so you can check or repeat the test. Start with `tests/RESULTS.md` |
+| `site/` | The website: one page and one Cloudflare Worker, with its tests and audits. Start with `site/README.md` |
 | `LICENSE` | MIT licence: free to use, change and share |
 
 ## Licence

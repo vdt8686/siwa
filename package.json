@@ -1,0 +1,16 @@
+{
+  "name": "siwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Siwa: prompt in, better prompt out. The skill plus its small website (one static page and one Cloudflare Worker).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"site/test/*.test.js\"",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.2"
+  }
+}
