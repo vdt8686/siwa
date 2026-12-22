@@ -1072,9 +1072,14 @@ test("config: the defaults in wrangler.jsonc match the defaults in config.js", (
   assert.equal(vars.MAX_PROMPT_CHARS, String(DEFAULTS.MAX_PROMPT_CHARS));
   assert.equal(vars.MAX_ANSWERS_CHARS, String(DEFAULTS.MAX_ANSWERS_CHARS));
   assert.equal(vars.MAX_OUTPUT_TOKENS, String(DEFAULTS.MAX_OUTPUT_TOKENS));
-  assert.equal(vars.EXTRA_PARAMS_JSON, "{}");
-  assert.equal(vars.TURNSTILE_SITEKEY, "");
+  // Two vars are set per deployment and so may differ from the built-in defaults:
+  // the public Turnstile site key, and extra model parameters. Both must still be well formed.
+  assert.doesNotThrow(() => JSON.parse(vars.EXTRA_PARAMS_JSON));
+  assert.match(vars.TURNSTILE_SITEKEY, /^(0x[0-9A-Za-z_-]{10,40})?$/, "site key must be empty or a public Turnstile site key");
   assert.equal(/TURNSTILE_SECRET"\s*:/.test(text), false, "the secret must not be set in wrangler.jsonc");
-  // The config built from exactly those vars equals the built-in defaults.
-  assert.deepEqual(readConfig(vars), readConfig({}));
+  // The config built from the other vars equals the built-in defaults.
+  assert.deepEqual(
+    readConfig({ ...vars, TURNSTILE_SITEKEY: "", EXTRA_PARAMS_JSON: "{}" }),
+    readConfig({}),
+  );
 });
