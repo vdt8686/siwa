@@ -277,6 +277,7 @@ h1 span {
   margin-top: var(--s-4);
   font-size: var(--t-lead);
   line-height: 1.38;
+  text-wrap: pretty; /* avoids a single short word on the last line */
 }
 
 /* ---------- Stage ---------- */
