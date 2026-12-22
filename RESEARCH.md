@@ -50,3 +50,14 @@ No claim below was re-measured by us. The only thing this project measured itsel
 - Most vendor advice comes without published data. We are taking it on their word.
 - The independent studies used 2025 models and multiple-choice questions. Whether the findings hold for writing, coding and agents on today's models is an assumption.
 - Nobody we found has published a test of a prompt-improvement tool on everyday prompts with the results judged blind. Our own test is small; see its limits in the results file.
+
+
+## Added 22 December 2026: technical builds, agents and delegation
+
+The skill gained notes for technical builds, agents that work in a loop, and prompts that brief another model. What they rest on:
+
+- **Small verified steps, a progress note, and a clean state between sessions.** Anthropic, "Effective harnesses for long-running agents" (https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents). It reports that an agent given only a high-level prompt tends to attempt everything at once and run out of context mid-way, and that asking for incremental progress plus a written progress file worked best in their experiments. Read directly; their evidence is their own experiments, not a controlled study.
+- **Context is limited, so briefs must be self-contained and lean.** Anthropic, "Effective context engineering for AI agents" (https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents). Read directly.
+- **Plan before build, root cause before fix, review before ship, stop conditions.** These are engineering practice, seen packaged as agent commands in gstack and its fork pstack (https://github.com/no-session/pstack). Only pstack's README was read; its skill files were not reachable when checked. Treat this as practitioner convention, not tested evidence.
+
+Not yet tested: these notes have not been through the blind A/B test set in `tests/`. Cases for technical-build and agent prompts need adding.
