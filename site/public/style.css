@@ -728,56 +728,23 @@ h1 span {
   font-weight: 600;
 }
 
-/* A small business card, greyed out, for those who know the film. It comes
-   up to full paper white when pointed at. */
-.ceo-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 9.5rem;
-  aspect-ratio: 7 / 4;
-  padding: 0 0.875rem;
-  box-sizing: border-box;
-  border-radius: 0.125rem;
-  background: linear-gradient(135deg, #c4c4c9, #8b8b90 70%, #6e6e73);
-  box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  color: #1c1c1e;
-  font-weight: 400;
-  line-height: 1.25;
-  transform: rotate(-4deg);
-  filter: brightness(0.62);
-  transition: filter 0.3s ease, transform 0.3s ease;
+/* The owner's own artwork, greyed out: small, beside the footnote, and it
+   comes up a little when pointed at. */
+.ceo-photo {
+  display: block;
+  width: min(15rem, 58vw);
 }
 
-.ceo-card:hover {
-  filter: brightness(1);
-  transform: rotate(-2deg) translateY(-2px);
-}
-
-.ceo-line {
-  font-size: 0.875rem;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
-
-/* Only the one line is in focus; the rest of the card is out of it. */
-.ceo-name {
-  margin-top: 0.375rem;
-  font-size: 0.6875rem;
-  filter: blur(2.5px);
-}
-
-.ceo-small {
-  font-size: 0.5rem;
-  letter-spacing: 0.04em;
+.ceo-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   opacity: 0.75;
-  filter: blur(2px);
+  transition: opacity 0.3s ease;
 }
 
-.ceo-name,
-.ceo-small {
-  user-select: none;
+.ceo-photo:hover img {
+  opacity: 1;
 }
 
 /* ---------- Phones ---------- */
@@ -890,7 +857,7 @@ h1 span {
     display: none;
   }
 
-  .ceo-card,
+  .ceo-photo img,
   .wait-steps li,
   .wait-steps li.is-now::before {
     transition: none;
