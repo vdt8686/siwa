@@ -40,6 +40,8 @@
     waiting: byId("stage-waiting"),
     waitingTitle: byId("waiting-title"),
     elapsed: byId("elapsed"),
+    waitFill: byId("wait-fill"),
+    waitSteps: byId("wait-steps"),
     waitingMore: byId("waiting-more"),
     result: byId("stage-result"),
     resultTitle: byId("result-title"),
@@ -558,21 +560,50 @@
 
   // ---------------------------------------------------------------- waiting
 
+  // The reply usually lands near USUAL_WAIT_S. The bar runs steadily to 80%
+  // by then and creeps after it, so it never sits full while nothing arrives.
+  var USUAL_WAIT_S = 32;
+  var STEP_STARTS_S = [0, 5, 11, 18, 27]; // when each step in the list lights up
+
+  function waitProgress(seconds) {
+    if (seconds <= USUAL_WAIT_S) return 0.8 * (seconds / USUAL_WAIT_S);
+    return 0.8 + 0.17 * (1 - Math.exp(-(seconds - USUAL_WAIT_S) / 25));
+  }
+
+  function paintWait(seconds, done) {
+    if (el.waitFill) {
+      el.waitFill.classList.toggle("is-done", done);
+      el.waitFill.style.transform = "scaleX(" + (done ? 1 : waitProgress(seconds)).toFixed(4) + ")";
+    }
+    if (!el.waitSteps) return;
+    var items = el.waitSteps.children;
+    var now = 0;
+    for (var i = 0; i < STEP_STARTS_S.length; i++) {
+      if (seconds >= STEP_STARTS_S[i]) now = i;
+    }
+    for (var j = 0; j < items.length; j++) {
+      items[j].classList.toggle("is-past", done || j < now);
+      items[j].classList.toggle("is-now", !done && j === now);
+    }
+  }
+
   function startWaiting(finalTurn) {
     var started = Date.now();
     setText(el.waitingTitle, finalTurn ? "Rewriting your prompt with your answers" : "Improving your prompt");
-    setText(el.elapsed, "0 seconds so far");
+    setText(el.elapsed, "Usually about 30 seconds");
     setText(el.waitingMore, "");
+    paintWait(0, false);
     showStage("waiting", el.waitingTitle);
-    announce(finalTurn ? "Rewriting your prompt. This can take 30 seconds or more." : "Improving your prompt. This can take 30 seconds or more.");
+    announce(finalTurn ? "Rewriting your prompt. This usually takes about 30 seconds." : "Improving your prompt. This usually takes about 30 seconds.");
     stopWaiting();
     state.elapsedTimer = window.setInterval(function () {
       var seconds = Math.round((Date.now() - started) / 1000);
-      setText(el.elapsed, seconds + " " + plural(seconds, "second", "seconds") + " so far");
+      setText(el.elapsed, seconds + " " + plural(seconds, "second", "seconds") + ". Usually about 30.");
+      paintWait(seconds, false);
       var more = "";
       if (seconds >= 60) {
         more = "This is slower than usual. If nothing has arrived by 90 seconds the page will stop waiting and tell you.";
-      } else if (seconds >= 30) {
+      } else if (seconds >= 40) {
         more = "Still working. Longer prompts take longer.";
       }
       if (more !== "" && el.waitingMore.textContent !== more) {
@@ -587,6 +618,20 @@
       window.clearInterval(state.elapsedTimer);
       state.elapsedTimer = null;
     }
+  }
+
+  // Run the bar to the end and tick every step, then hand over. The short
+  // pause lets the eye see the finish before the screen changes.
+  function completeWaiting(then) {
+    stopWaiting();
+    paintWait(0, true);
+    var still = false;
+    try {
+      still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) {
+      still = false;
+    }
+    window.setTimeout(then, still ? 0 : 380);
   }
 
   // ---------------------------------------------------------------- submit
@@ -684,8 +729,16 @@
       })
       .then(
         function (reply) {
-          finish();
-          handleReply(reply.status, reply.body, finalTurn);
+          var ok = reply.status === 200 && reply.body !== null;
+          if (!ok) {
+            finish();
+            handleReply(reply.status, reply.body, finalTurn);
+            return;
+          }
+          completeWaiting(function () {
+            finish();
+            handleReply(reply.status, reply.body, finalTurn);
+          });
         },
         function () {
           // After a timeout the use may or may not have been spent: read the count again.

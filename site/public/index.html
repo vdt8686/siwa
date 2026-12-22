@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Paste a prompt and get a clearer, more specific one back. Free, with a small number of uses each day.">
+<meta name="description" content="AI can only work from what you tell it. Paste a rough prompt and Siwa returns one that says exactly what you mean. Free, with a small number of uses each day.">
 <title>Siwa: the prompt you meant to write</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
@@ -20,7 +20,7 @@
   </picture>
 
   <header class="bar wrap">
-    <p class="wordmark">Siwa</p>
+    <p class="wordmark"><a href="/" aria-label="Siwa, back to the start">Siwa</a></p>
 
     <aside class="uses" aria-labelledby="uses-title">
       <p class="visually-hidden" id="uses-title">Uses left today</p>
@@ -34,7 +34,7 @@
   <main class="wrap">
     <div class="intro" id="intro">
       <h1><span>The prompt</span> <span>you meant to write.</span></h1>
-      <p class="lede">Paste a rough prompt. Siwa returns a precise one, with your goal, your audience and what a great answer looks like built in.</p>
+      <p class="lede">The model is no longer the bottleneck. The brief is. Paste a rough prompt and Siwa finds what you left unsaid, asks for what only you know, and returns one that says exactly what you mean.</p>
     </div>
 
     <div class="stage">
@@ -45,7 +45,7 @@
       <form class="composer" id="form" novalidate hidden>
         <div id="compose-fields">
           <label class="field-label" for="prompt">Your prompt</label>
-          <textarea class="field" id="prompt" name="prompt" rows="6" maxlength="4000" spellcheck="true" aria-describedby="prompt-count" placeholder="For example: write an email to my landlord about the heating"></textarea>
+          <textarea class="field" id="prompt" name="prompt" rows="6" maxlength="4000" spellcheck="true" aria-describedby="prompt-count" placeholder="For example: build a webhook receiver in Node that verifies signatures and retries failed jobs"></textarea>
           <p class="field-count" id="prompt-count">0 of 4,000 characters</p>
         </div>
 
@@ -71,12 +71,18 @@
 
       <section class="waiting" id="stage-waiting" aria-labelledby="waiting-title" hidden>
         <h2 class="stage-title" id="waiting-title" tabindex="-1">Improving your prompt</h2>
-        <p class="elapsed" id="elapsed">0 seconds so far</p>
+        <p class="elapsed" id="elapsed">Usually about 30 seconds</p>
         <div class="wait-meter" aria-hidden="true">
-          <div class="wait-line"><div class="wait-fill"></div></div>
-          <div class="wait-scale"><span>30</span><span>60</span><span>90 seconds</span></div>
+          <div class="wait-line"><div class="wait-fill" id="wait-fill"></div></div>
         </div>
-        <p class="stage-text">The model is working on it now. Most prompts take 30 to 60 seconds, and the page stops waiting at 90. Keep this page open.</p>
+        <ol class="wait-steps" id="wait-steps">
+          <li>Reading what you want</li>
+          <li>Finding what is missing</li>
+          <li>Sorting what it can work out from what only you know</li>
+          <li>Writing the prompt</li>
+          <li>Checking it against your original</li>
+        </ol>
+        <p class="wait-note">The steps are the method the model follows. Their timing is an estimate. Keep this page open.</p>
         <p class="stage-text" id="waiting-more"></p>
       </section>
 
@@ -124,7 +130,7 @@
   <p class="foot-text">What you paste is sent to Cloudflare to run the AI model. This site stores nothing you type. The result is written by a machine and can be wrong, so read it before you use it.</p>
   <p class="foot-text">Siwa is free and open. <a href="https://github.com/vdt8686/siwa" rel="noopener noreferrer">See how it works on GitHub</a>.</p>
   <p class="foot-text">Background: Giuseppe Cades, &ldquo;Alexander the Great Refuses to Take Water&rdquo;, 1792. Public domain.</p>
-  <p class="footnote">Vandad&rsquo;s the GOAT</p>
+  <p class="footnote">Vandad&rsquo;s the GOAT &ndash; CEO, bit*h</p>
 </footer>
 
 </body>

@@ -184,6 +184,11 @@ main {
   padding-top: var(--s-4);
 }
 
+.wordmark a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .wordmark {
   padding-top: var(--s-3);
   color: var(--white);
@@ -475,7 +480,9 @@ h1 span {
   font-variant-numeric: tabular-nums;
 }
 
-/* One bar that fills over the 90 seconds the page is willing to wait. */
+/* The bar is moved by app.js: steady towards the usual finish time, slower
+   after it, and a quick run to the end when the reply arrives. A bar that ends
+   fast is remembered as a shorter wait than one that stalls at the end. */
 .wait-meter {
   margin-top: var(--s-3);
 }
@@ -491,24 +498,72 @@ h1 span {
   height: 100%;
   border-radius: var(--r-pill);
   background: var(--white);
-  transform: translateX(-100%);
-  animation: wait 90s linear forwards;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s linear;
 }
 
-@keyframes wait {
-  to {
-    transform: translateX(0);
+.wait-fill.is-done {
+  transition: transform 0.3s ease-out;
+}
+
+/* The work, shown: a wait with visible work in it feels shorter and earns
+   more trust than a bare spinner. */
+.wait-steps {
+  margin-top: var(--s-5);
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--s-2);
+}
+
+.wait-steps li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--quiet);
+  font-size: var(--t-small);
+  transition: color 0.3s ease;
+}
+
+.wait-steps li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.5em;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  box-sizing: border-box;
+}
+
+.wait-steps li.is-now {
+  color: var(--white);
+}
+
+.wait-steps li.is-now::before {
+  background: var(--white);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.wait-steps li.is-past {
+  color: var(--fog);
+}
+
+.wait-steps li.is-past::before {
+  background: currentColor;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
   }
 }
 
-.wait-scale {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding-top: var(--s-2);
+.wait-note {
+  margin-top: var(--s-5);
   color: var(--quiet);
   font-size: var(--t-small);
-  font-variant-numeric: tabular-nums;
-  text-align: right;
 }
 
 .waiting .stage-text {
@@ -665,7 +720,8 @@ h1 span {
 .footnote {
   margin-top: var(--s-7);
   color: var(--footnote);
-  font-size: var(--t-micro);
+  font-size: var(--t-body);
+  font-weight: 600;
 }
 
 /* ---------- Phones ---------- */
@@ -761,8 +817,14 @@ h1 span {
     animation: none;
   }
 
-  /* The line would not move, so it is not shown; the seconds still count. */
+  /* The line would not move, so it is not shown; the seconds and steps still change. */
   .wait-meter {
     display: none;
+  }
+
+  .wait-steps li,
+  .wait-steps li.is-now::before {
+    transition: none;
+    animation: none;
   }
 }
