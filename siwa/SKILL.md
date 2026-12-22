@@ -133,12 +133,13 @@ Write a short follow-up email to a client who has not replied to my last message
 
 Background: [what you sent them and when, e.g. "a quote for a kitchen renovation, sent 8 days ago"]. My relationship with them: [new lead / existing client]. What I want them to do next: [reply with a decision / book a call / confirm a date].
 
-The email should make it easy to answer in one line, since the most likely reason for silence is that they are busy. Keep it under 100 words, friendly and direct, with no guilt about the delay. Give me a subject line as well.
+Make it easy to answer in one line. Keep it under 100 words, friendly and direct, with no guilt about the delay. Give me a subject line as well.
 ```
 
 What changed and why:
 - Added places for the three facts the model cannot know (what was sent, the relationship, the next step wanted), because without them it writes a generic email.
-- Stated the purpose (make replying easy) and gave the reason, so the model shapes the email around it.
-- Set length and tone with defaults that suit a follow-up.
+- Set length, tone and an easy-to-answer ending as defaults that suit a follow-up.
 
-Needed from you: fill the three brackets. I assumed you want a subject line and a friendly tone; change those if not.
+Needed from you: fill the three brackets. I assumed you want a subject line, a friendly tone and an email that can be answered in one line; change those if not.
+
+The real test is to run both versions and compare the results.
