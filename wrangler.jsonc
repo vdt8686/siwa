@@ -40,9 +40,10 @@
     "VISITOR_LIMIT": "4",
     "MAX_PROMPT_CHARS": "4000",
     "MAX_ANSWERS_CHARS": "2000",
-    "MAX_OUTPUT_TOKENS": "700",
-    // Extra model parameters as a JSON object, e.g. to turn the model's thinking off.
-    "EXTRA_PARAMS_JSON": "{}",
+    "MAX_OUTPUT_TOKENS": "1500",
+    // Extra model parameters as a JSON object. Qwen 3.8 thinks at its highest level by default,
+    // which used up the reply allowance on the live site; "low" keeps the thinking short.
+    "EXTRA_PARAMS_JSON": "{\"reasoning_effort\":\"low\",\"max_completion_tokens\":1500}",
     "TURNSTILE_SITEKEY": "0x4AAAAAAG7ztU5P_zHm91cu"
   }
 }
