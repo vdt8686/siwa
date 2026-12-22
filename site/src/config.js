@@ -8,7 +8,7 @@ export const DEFAULTS = Object.freeze({
   VISITOR_LIMIT: 4,
   MAX_PROMPT_CHARS: 4000,
   MAX_ANSWERS_CHARS: 2000,
-  MAX_OUTPUT_TOKENS: 700,
+  MAX_OUTPUT_TOKENS: 1500,
 });
 
 // Upper bounds a mistyped var cannot exceed. The prompt and answers bounds keep
