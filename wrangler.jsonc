@@ -43,6 +43,6 @@
     "MAX_OUTPUT_TOKENS": "700",
     // Extra model parameters as a JSON object, e.g. to turn the model's thinking off.
     "EXTRA_PARAMS_JSON": "{}",
-    "TURNSTILE_SITEKEY": ""
+    "TURNSTILE_SITEKEY": "0x4AAAAAAG7ztU5P_zHm91cu"
   }
 }
