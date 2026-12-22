@@ -24,7 +24,7 @@ So the main job is finding what is missing, and only a little of it is rewording
 
 ### 1. Read for intent
 
-Before changing anything, state to yourself in one sentence what the author wants and what they will do with the result. Note the kind of prompt it is (a one-off request, a reusable template, a system prompt for an assistant or agent, an image prompt) and which model it is for, if they said. Everything you do afterwards serves that sentence.
+Before changing anything, state to yourself in one sentence what the author wants and what they will do with the result. Note the kind of prompt it is (a one-off request, a reusable template, a technical build, a system prompt for an assistant or agent, a brief for another model, an image prompt) and which model it is for, if they said. Everything you do afterwards serves that sentence.
 
 Keep whatever the author stated or clearly chose: their task, constraints, tone, format, examples, language. Keep their wording where it already works. Change only what you can give a reason for.
 
@@ -92,11 +92,32 @@ Older advice was written for weaker models. Do not add the following, and remove
 
 **Writing** (emails, posts, articles): the gaps are usually audience, purpose, voice and length. Ask for or mark a sample of the author's own writing if they want it to sound like them.
 
-**Coding**: the gaps are usually the language and version, the existing code or file, the exact error or behaviour seen, what was already tried, and what "working" means. Mark a place to paste the code and the error text in full. Ask how experienced the author is, since that decides how the answer should be explained.
+**Coding** (a fix or a small change): the gaps are usually the language and version, the existing code or file, the exact error or behaviour seen, what was already tried, and what "working" means. Mark a place to paste the code and the error text in full. Ask how experienced the author is, since that decides how the answer should be explained. For a bug, have the prompt ask for the cause to be found and stated before any code changes, because a fix aimed at a symptom tends to move the bug somewhere else.
+
+**Technical builds** (a feature, a service, a script, a system): write the prompt the way an engineer writes a spec, because the model will build exactly what the page says and guess the rest. The gaps are usually:
+
+- the stack and versions, and what already exists that the new work must fit into;
+- the interface: what goes in, what comes out, the shape of the data, with one real sample if the author has one;
+- how "done" will be checked. A check that can be run (a test, a command, a sample input with its expected output) beats an adjective such as "robust" or "production-ready", which the model cannot verify and will simply claim;
+- the limits that matter here: load, speed, cost, security, and what should happen on bad input or when something it depends on fails;
+- the scope: what must not be touched, and which dependencies are allowed.
+
+For work that spans several files or has more than one reasonable design, have the prompt ask for a short plan first, with the trade-offs chosen, before any code. A wrong approach is cheap to catch in a plan and expensive to catch in a finished build. Have it ask the model to report what it ran, what passed, and what it could not verify. Every specific here is the author's fact: mark it with a placeholder, and never invent a stack, a number or a file name.
 
 **Research and analysis**: the gaps are usually the decision the research serves, the scope and time period, which sources count, and how to treat uncertainty. Ask the model to separate what it verified from what it is unsure of.
 
 **System prompts and agent instructions**: describe the situation and the goal, who the users are, what the agent may do without asking and what needs confirmation (anything hard to undo), when to stop, and how to check its own work. Explain the reasons, since an agent meets cases the rules never anticipated. Keep absolute words like "never" for the few real hard limits.
+
+**Agents that work in a loop** (long tasks, coding agents, anything told to keep going until finished): on top of the points above, the prompt needs four things, because an agent left to itself either stops early or never stops.
+
+- A definition of done the agent can check for itself, such as tests that pass or a list of criteria it can tick off against evidence.
+- A working loop: plan, do one piece, check that piece against the definition of done, note what was learned, then choose the next piece. Working in small verified pieces matters because agents that try to do everything in one pass tend to run out of room half-way and leave the work in a broken state.
+- Stop conditions: finished, blocked on something only the author can supply, or a limit on time, cost or attempts reached. Say what to report in each case.
+- For work longer than one session, a progress note the agent keeps up to date (what is done, what is next, what failed and why), since a new session starts with no memory of the last one.
+
+Ask for checking by running things, not by rereading its own work, and for a second, independent check where a mistake would be costly. The limits, the approvals and the stop conditions are the author's policy: if they did not state them, offer them as marked suggestions with placeholders, as step 3 says.
+
+**Prompts that brief another model** (sub-agents, delegation, a model writing its own next prompt): the receiving model knows nothing of the conversation that came before. The brief has to stand alone: the goal and what it is for, what is already known, what done looks like, exactly what to send back and in what form, and what it must not do. Give each brief one job. Apply the colleague test from the receiving model's side.
 
 **Image generation**: write a description in full sentences, not a list of keywords. Cover the subject, the setting, composition and camera angle, lighting, style, any exact text that must appear, and the aspect ratio. Describe what should be in the picture; lists of things to exclude work poorly.
 
